@@ -1,0 +1,27 @@
+
+import { useEffect, useState } from "react";
+
+export default function Home() {
+  const [programs, setPrograms] = useState([]);
+
+  useEffect(() => {
+    fetch("/api/programs")
+      .then(res => res.json())
+      .then(data => setPrograms(data));
+  }, []);
+
+  return (
+    <div className="font-sans p-6">
+      <h1 className="text-3xl font-bold">Pastoralist Goals</h1>
+      <h2 className="text-xl mt-6">Programs</h2>
+      <div className="grid md:grid-cols-3 gap-4 mt-4">
+        {programs.map((p) => (
+          <div key={p._id} className="border p-4">
+            <h3 className="font-bold">{p.title}</h3>
+            <p>{p.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
